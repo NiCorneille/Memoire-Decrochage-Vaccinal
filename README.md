@@ -1,6 +1,6 @@
 # Modélisation prédictive du risque de décrochage vaccinal chez les enfants de 12 à 35 mois en milieu rural au Burundi par Machine Learning
 
-Mémoire de Master II en Statistique Appliquée et Informatique Décisionnelle
+Mémoire de Master II en Statistique Appliquée et Informatique Décisionnelle,
 Institut de Statistique Appliquée (ISTA), Université du Burundi, année académique 2025-2026
 
 - **Auteur :** Corneille NIYIBITANGA
@@ -16,17 +16,17 @@ Construire, comparer et interpréter plusieurs modèles d'apprentissage automati
 
 | Élément | Contenu | État |
 |---|---|---|
-| `scripts/01_construction_cible.py` | Sélection de la population (enfants vivants, ruraux, 12-35 mois, ayant reçu Penta1) et construction de la variable cible | Fait |
-| `scripts/02_analyse_descriptive.py` | Statistiques pondérées, intervalles de confiance, tests de Rao-Scott (chapitre 3) | Fait |
-| `scripts/03_preparation.py` | Prétraitement et partition apprentissage/test groupée par grappe | À faire |
-| `scripts/04_modelisation.py` | Entraînement et réglage des algorithmes | À faire |
-| `scripts/05_evaluation.py` | Évaluation sur l'échantillon de test | À faire |
-| `scripts/06_interpretation.py` | Valeurs de Shapley et importance des variables | À faire |
+| `Scripts/01_construction_cible.py` | Sélection de la population (enfants vivants, ruraux, 12-35 mois, ayant reçu Penta1) et construction de la variable cible | Fait |
+| `Scripts/02_analyse_descriptive.py` | Statistiques pondérées, intervalles de confiance, tests de Rao-Scott (chapitre 3) | Fait |
+| `Scripts/03_preparation.py` | Prétraitement et partition apprentissage/test groupée par grappe | À faire |
+| `Scripts/04_modelisation.py` | Entraînement et réglage des algorithmes | À faire |
+| `Scripts/05_evaluation.py` | Évaluation sur l'échantillon de test | À faire |
+| `Scripts/06_interpretation.py` | Valeurs de Shapley et importance des variables | À faire |
 | `resultats/` | Tableaux et figures produits par les scripts | En cours |
 
 ## Données
 
-Les données de l'EDSB-III ne sont **pas** incluses dans ce dépôt car le programme DHS en interdit la redistribution.
+Les données de l'EDSB-III ne sont pas incluses dans ce dépôt car le programme DHS en interdit la redistribution.
 
 ## Exécution
 
