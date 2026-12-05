@@ -28,15 +28,6 @@ Construire, comparer et interpréter plusieurs modèles d'apprentissage automati
 
 Les données de l'EDSB-III ne sont pas incluses dans ce dépôt car le programme DHS en interdit la redistribution. Si elles sont nécessaires, il faudra me le dire.
 
-## Exécution
-
-```bash
-pip install -r requirements.txt
-cd scripts
-python 01_construction_cible.py
-python 02_analyse_descriptive.py
-```
-
 ## Avancement des traitements
 
 | Étape | État |
