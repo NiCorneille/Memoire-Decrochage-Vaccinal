@@ -1,4 +1,4 @@
-# Modélisation prédictive du risque de décrochage vaccinal chez les enfants de 12 à 35 mois en milieu rural au Burundi par Machine Learning
+# << Modélisation prédictive du risque de décrochage vaccinal chez les enfants de 12 à 35 mois en milieu rural au Burundi par Machine Learning >>
 
 Mémoire de Master II en Statistique Appliquée et Informatique Décisionnelle,
 Institut de Statistique Appliquée (ISTA), Université du Burundi, année académique 2025-2026
@@ -26,7 +26,7 @@ Construire, comparer et interpréter plusieurs modèles d'apprentissage automati
 
 ## Données
 
-Les données de l'EDSB-III ne sont pas incluses dans ce dépôt car le programme DHS en interdit la redistribution.
+Les données de l'EDSB-III ne sont pas incluses dans ce dépôt car le programme DHS en interdit la redistribution. Si elles sont nécessaires, il faudra me le dire.
 
 ## Exécution
 
