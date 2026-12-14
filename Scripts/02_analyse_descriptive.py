@@ -62,7 +62,7 @@ for v in ["m15", "v113", "v116", "v467b", "v467c", "v467d", "m18", "m3a",
         print(f"   {code!s:>6}  {lib[:45]:<45} {n:>5}")
 
 # ---------------------------------------------------------------------
-# 1. Recodage (identique au chapitre 2, section 2.6)
+# 1. Recodage 
 # ---------------------------------------------------------------------
 def coupe(x, bornes, noms):
     return pd.cut(x, bins=bornes, labels=noms, right=True)
