@@ -1,3 +1,24 @@
+# -*- coding: utf-8 -*-
+"""
+01_construction_cible.py
+-------------------------------------
+Construit la variable cible principale du mémoire : le DÉCROCHAGE VACCINAL
+ADAPTÉ À L'ÂGE (définition D du chapitre 2, équation 2.1).
+
+Population : enfants vivants, ruraux, de 12 à 35 mois, ayant reçu Penta1.
+Cible      : decrochage = 1 si Penta1 reçu ET
+                 (Penta3 non reçu OU VAR1 non reçu OU (âge >= 24 mois ET VAR2 non reçu))
+             decrochage = 0 sinon.
+
+Analyses de sensibilité (colonnes supplémentaires) :
+  cible_B_penta3      = Penta1 -> Penta3
+  cible_C_var1        = Penta1 -> VAR1
+  cible_A_incomplete  = vaccination de base incomplète (au moins une des 8 doses manquante)
+
+Entrée  : BUKR71FL.DTA (fichier KR brut, dans le même dossier ; non modifié)
+Sortie  : dataset_final_decrochage.csv
+"""
+
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -13,13 +34,16 @@ DESIGN = ["v001", "v022", "v005"]          # grappe, strate, poids
 
 # Doses utilisées (codes DHS-7 : 0 = non ; 1, 2, 3 = reçu ; 8 = ne sait pas)
 DOSES = {"Penta1": "h3", "Penta3": "h7", "VAR1": "h9", "VAR2": "h9a"}
+# Doses supplémentaires, utilisées seulement pour la cible A (vaccination de base)
+DOSES_BASE = {"BCG": "h2", "Polio1": "h4", "Polio2": "h6", "Polio3": "h8", "Penta2": "h5"}
 RECU = {1, 2, 3}
 NSP = {8}
 
 # ---------------------------------------------------------------------
 # 1. Lecture (codes numériques, sans conversion en libellés)
 # ---------------------------------------------------------------------
-cols = list(dict.fromkeys(EXPLICATIVES + DESIGN + list(DOSES.values()) + ["b5", "v025"]))
+cols = list(dict.fromkeys(EXPLICATIVES + DESIGN + list(DOSES.values())
+                          + list(DOSES_BASE.values()) + ["b5", "v025"]))
 kr = pd.read_stata(CHEMIN_KR, convert_categoricals=False)
 print("Fichier KR complet :", kr.shape)
 
@@ -47,7 +71,7 @@ def statut(serie):
     s[serie.isin(NSP)] = np.nan
     return s
 
-for dose, var in DOSES.items():
+for dose, var in {**DOSES, **DOSES_BASE}.items():
     if var in pop.columns:
         pop[dose] = statut(pop[var])
 
@@ -60,7 +84,7 @@ print(f"Exclus (Penta1 non reçu ou indéterminé) : {n_avant - len(pop)}")
 print("Enfants ayant reçu Penta1 :", len(pop))
 
 # ---------------------------------------------------------------------
-# 5. Construction de la cible principale
+# 5. Construction de la cible principale (définition D)
 # ---------------------------------------------------------------------
 age24 = pop["b19"] >= 24
 manque_p3 = pop["Penta3"] == 0
@@ -79,6 +103,15 @@ pop["decrochage"] = ((pop["Penta3"] == 0) | (pop["VAR1"] == 0) |
 pop["cible_B_penta3"] = (pop["Penta3"] == 0).astype(int)
 pop["cible_C_var1"] = (pop["VAR1"] == 0).astype(int)
 
+# Cible A : vaccination de base incomplète (au moins une des 8 doses manquante :
+# BCG, Penta1-3, Polio1-3, VAR1). Convention des rapports EDS : une dose
+# « ne sait pas » (code 8) est comptée comme non reçue.
+BASE8 = ["BCG", "Penta1", "Penta2", "Penta3", "Polio1", "Polio2", "Polio3", "VAR1"]
+recu8 = pop[BASE8].fillna(0).eq(1)
+pop["cible_A_incomplete"] = (~recu8.all(axis=1)).astype(int)
+seule_polio3 = (~recu8["Polio3"]) & recu8.drop(columns="Polio3").all(axis=1)
+print("Cible A : enfants incomplets dont seule la Polio3 manque :", int(seule_polio3.sum()))
+
 # ---------------------------------------------------------------------
 # 6. Bilan
 # ---------------------------------------------------------------------
@@ -92,7 +125,8 @@ print("\nRépartition de la cible principale (0 = n'a pas décroché, 1 = a déc
 print(pop["decrochage"].value_counts().sort_index())
 for col, nom in [("decrochage", "Décrochage adapté à l'âge (D)"),
                  ("cible_B_penta3", "Penta1 -> Penta3 (B)"),
-                 ("cible_C_var1", "Penta1 -> VAR1 (C)")]:
+                 ("cible_C_var1", "Penta1 -> VAR1 (C)"),
+                 ("cible_A_incomplete", "Vaccination de base incomplète (A)")]:
     b, p = prev(col)
     print(f"  {nom:35s} : brute {b:5.1f} %  | pondérée {p:5.1f} %")
 
@@ -108,6 +142,7 @@ print("  VAR2 manquant (24-35 mois) :", int(((pop["VAR2"] == 0) & (pop["b19"] >=
 # ---------------------------------------------------------------------
 # 7. Export
 # ---------------------------------------------------------------------
-sortie = pop[DESIGN + EXPLICATIVES + ["decrochage", "cible_B_penta3", "cible_C_var1"]]
+sortie = pop[DESIGN + EXPLICATIVES + ["decrochage", "cible_B_penta3", "cible_C_var1",
+                                     "cible_A_incomplete"]]
 sortie.to_csv(SORTIE, index=False)
 print(f"\nJeu final enregistré : {SORTIE}  ->  {sortie.shape[0]} lignes, {sortie.shape[1]} colonnes")
