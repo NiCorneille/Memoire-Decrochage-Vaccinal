@@ -6,6 +6,13 @@ data/
 dataset_final_decrochage.csv
 tableau_descriptif.csv
 
+# Sorties individuelles et modèles entraînés :
+resultats/prive/
+modeles/
+*.joblib
+resultats/partition.json
+*.zip
+
 # Fichiers temporaires LaTeX
 *.aux
 *.log
