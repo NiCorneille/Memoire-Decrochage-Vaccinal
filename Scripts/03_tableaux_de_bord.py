@@ -19,10 +19,7 @@ from matplotlib.patches import FancyBboxPatch
 
 os.makedirs("figures", exist_ok=True)
 
-# ---------------------------------------------------------------------
-# Palette : une seule teinte (bleu) pour les grandeurs, un rouge sombre
-# réservé à la valeur de référence (moyenne rurale).
-# ---------------------------------------------------------------------
+#------------------
 BLEU_FONCE = "#1F4E79"
 BLEU_MOYEN = "#4F81BD"
 BLEU_CLAIR = "#A6B9CF"
