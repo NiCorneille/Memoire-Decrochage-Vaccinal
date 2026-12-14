@@ -1,10 +1,4 @@
-# -*- coding: utf-8 -*-
 """
-01_construction_cible.py
--------------------------------------
-Construit la variable cible principale du mémoire : le DÉCROCHAGE VACCINAL
-ADAPTÉ À L'ÂGE (définition D du chapitre 2, équation 2.1).
-
 Population : enfants vivants, ruraux, de 12 à 35 mois, ayant reçu Penta1.
 Cible      : decrochage = 1 si Penta1 reçu ET
                  (Penta3 non reçu OU VAR1 non reçu OU (âge >= 24 mois ET VAR2 non reçu))
